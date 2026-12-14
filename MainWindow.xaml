@@ -1,0 +1,52 @@
+﻿<Window x:Class="практ2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:практ2"
+        mc:Ignorable="d"
+       
+        Title="Практическая работа №2. Вариант 13"
+        Height="450" Width="650">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+
+       
+        <Menu Grid.Row="0">
+            <MenuItem Header="Файл">
+                <MenuItem Header="Открыть..." Click="OpenClick"/>
+                <MenuItem Header="Сохранить..." Click="SaveClick"/>
+                <Separator/>
+                <MenuItem Header="Выход" Click="ExitClick"/>
+            </MenuItem>
+            <MenuItem Header="Данные">
+                <MenuItem Header="Заполнить случайно" Click="FillRandomClick"/>
+                <MenuItem Header="Очистить" Click="ClearClick"/>
+            </MenuItem>
+            <MenuItem Header="Решение">
+                <MenuItem Header="Найти минимум в упорядоченных строках" 
+                  Click="SolveClick"/>
+            </MenuItem>
+            <MenuItem Header="Справка">
+                <MenuItem Header="О программе" Click="AboutClick"/>
+            </MenuItem>
+        </Menu>
+
+        <DataGrid Grid.Row="1" Name="dataGrid" AutoGenerateColumns="True" CanUserAddRows="True" Margin="5"/>
+
+        
+        <TextBox Grid.Row="2" Name="resultBox" IsReadOnly="True" Margin="5" Height="50" FontSize="14" TextWrapping="Wrap"/>
+
+        
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="5">
+            <Button Content="О программе" Width="120" Margin="5" Click="AboutClick"/>
+            <Button Content="Выход" Width="120" Margin="5" Click="ExitClick"/>
+        </StackPanel>
+    </Grid>
+</Window>
